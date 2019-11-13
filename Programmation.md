@@ -14,7 +14,7 @@
 
 2. Dans le menu *Outils*, choisir les valeurs suivantes :
   * Type de carte : *Arduino Nano*
-  * Processeur : *ATMega328*
+  * Processeur : *ATMega328P (OldBootloader)*
   * Port : *COM X* (choisir le plus grand nombre proposé pour X)
 
 ## Télécharger le programme du theremin : 
@@ -42,11 +42,13 @@ Si le montage est juste :
 4. Jouer ! L'éclairage de A7 défini la note, et celui de A0 (phototransistor près de l'arduino) décide si le son est émis ou non
 
 ## Personnaliser son theremin
-Les lignes 25 à 30 de theremin.ino expliquent les variable qu'on peut modifier pour personnaliser son thereduino :
+Dans la section __VARIABLES__ on trouve plusieurs variables qu'on peut modifier pour personnaliser son thereduino :
 * `frMin` et `frMax` : définissent la fréquence la plus grave et la plus aigüe (oreille humaine : 20 -> 20'000 Hz d'après https://fr.wikipedia.org/wiki/Acuit%C3%A9_auditive)
+* `perVibrato` et `ampVibrato` : variables non-utilisées pour le moment.
+* `invFreq` : permet de jouer une note grave au lieu d'une note aigüe quand on couvre le phototransistor, s'il vaut `true`.
+* `invOnOff` : permet de couper le son lorsque le phototransistor est couvert, s'il vaut `true`.
+* `mute` : coupe le son si la note est proche des extrêmes s'il vaut `true`.
 * `snap` : ne joue que les fréquences qui correspondent à des notes (gamme chromatique) s'il vaut `true`, et joue toutes les fréquences s'il vaut `false`
-
-...
 
 
 
